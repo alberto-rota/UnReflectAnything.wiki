@@ -1,4 +1,4 @@
-# Inference
+# `unreflectanything inference`
 
 Run the UnReflectAnything model on input image(s) to remove specular reflections. Input can be a file path, a directory of images, or (API only) a tensor. Output is either written to disk or returned as a tensor.
 

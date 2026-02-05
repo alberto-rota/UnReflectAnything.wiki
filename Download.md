@@ -1,4 +1,4 @@
-# Download
+# `unreflectanything download`
 
 Download assets from the Hugging Face repository: pretrained weights, sample images, or example notebooks. Requires the optional dependency `unreflectanything[weights]` (see [Installation](Installation)).
 

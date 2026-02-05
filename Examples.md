@@ -1,5 +1,3 @@
-# Examples
-
 End-to-end workflows using the API and CLI. Each command used here is documented on its own page (see sidebar) with full parameters and options.
 
 ---

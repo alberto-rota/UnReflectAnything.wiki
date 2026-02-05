@@ -1,4 +1,4 @@
-# Train
+# `unreflectanything train`
 
 Run the training pipeline. Configuration is read from a YAML file; you can resume from a previous run or override parameters.
 

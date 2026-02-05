@@ -1,4 +1,4 @@
-# Test
+# `unreflectanything test`
 
 Run the test or evaluation pipeline on a trained model. The run (checkpoint) to evaluate is specified in the config or via overrides.
 

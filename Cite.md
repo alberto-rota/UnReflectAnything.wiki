@@ -1,4 +1,4 @@
-# Cite
+# `unreflectanything cite`
 
 Return the citation for UnReflectAnything in a chosen format (BibTeX, APA, MLA, IEEE, or plain text). Useful for papers and references.
 

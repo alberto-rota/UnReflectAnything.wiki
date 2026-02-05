@@ -1,4 +1,4 @@
-# Verify dataset
+# `unreflectanything dataset verify`
 
 Check that a dataset directory has the expected structure for training or testing. You can specify the dataset type or let the tool try to detect it.
 

@@ -1,4 +1,4 @@
-# Evaluate
+# `unreflectanything evalutate`
 
 Compute image quality metrics between model output and reference (ground truth) images. Supports single images, directories, or (API only) tensors. Optional mask for masked evaluation.
 
