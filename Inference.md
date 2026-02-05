@@ -1,0 +1,82 @@
+# Inference
+
+Run the UnReflectAnything model on input image(s) to remove specular reflections. Input can be a file path, a directory of images, or (API only) a tensor. Output is either written to disk or returned as a tensor.
+
+---
+
+## Python API
+
+**CLI equivalent:** The same behavior is available from the shell with [`unreflect inference`](#command-line-interface); see that section for the corresponding options.
+
+```python
+def inference(
+    input: Union[str, Path, Tensor],
+    output: Optional[Union[str, Path]] = None,
+    weights_path: Optional[Union[str, Path]] = None,
+    config: Optional[Union[str, Path, dict]] = None,
+    device: str = "cuda",
+    batch_size: int = 4,
+    brightness_threshold: float = 0.8,
+    resize_output: bool = True,
+    verbose: bool = False,
+) -> Optional[Tensor]
+```
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `input` | `str`, `Path`, or `Tensor` | required | Image file, directory, or tensor `[B, 3, H, W]` in [0, 1] |
+| `output` | `str`, `Path`, or `None` | `None` | If set, results are saved here; if `None`, returns a tensor |
+| `weights_path` | `str`, `Path`, or `None` | `None` | Model weights path (default: cache dir) |
+| `config` | `str`, `Path`, `dict`, or `None` | `None` | Config file path or dict for overrides |
+| `device` | `str` | `"cuda"` | `"cuda"` or `"cpu"` |
+| `batch_size` | `int` | `4` | Images per forward pass |
+| `brightness_threshold` | `float` | `0.8` | Highlight detection threshold (0.0–1.0) |
+| `resize_output` | `bool` | `True` | Resize output to original input size |
+| `verbose` | `bool` | `False` | Print progress |
+
+**Returns:** If `output` is `None`, a tensor of shape `[B, 3, H, W]`; otherwise `None` (results written to disk).
+
+**Example (API):**
+
+```python
+from unreflectanything import inference
+import torch
+
+inference("input.png", output="output.png")
+inference("input_dir/", output="output_dir/", batch_size=8)
+img = torch.rand(1, 3, 448, 448)
+result = inference(img)  # returns tensor
+```
+
+---
+
+## Command-line interface
+
+**API equivalent:** The same behavior is available in Python with [`inference()`](#python-api); see that section for the corresponding parameters.
+
+```bash
+unreflect inference [OPTIONS] INPUT
+```
+
+| Argument | Description |
+|----------|-------------|
+| `INPUT` | Input image file or directory (required) |
+
+| Option | Short | Default | Description |
+|--------|-------|---------|-------------|
+| `--output` | `-o` | `./output/` | Output file or directory |
+| `--weights` | `-w` | cache dir | Path to model weights |
+| `--config` | `-c` | — | Inference config YAML |
+| `--device` | `-d` | `cuda` | `cuda` or `cpu` |
+| `--batch-size` | `-b` | `4` | Batch size |
+| `--brightness-threshold` | — | `0.8` | Highlight detection threshold |
+| `--no-resize` | — | — | Do not resize output to original size |
+| `--verbose` | `-v` | — | Verbose output |
+
+**Example (CLI):**
+
+```bash
+unreflect inference input.png -o output.png
+unreflect inference ./images/ -o ./outputs/ -b 8
+unreflect inference input.png -o output.png -w /path/to/weights.pt -d cpu -v
+```
