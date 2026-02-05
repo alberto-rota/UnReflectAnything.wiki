@@ -71,10 +71,9 @@ from unreflectanything import inference, train, test, download, evaluate, verify
 | `verify_dataset()` | Check dataset structure | [Verify dataset — Python API](Verify-dataset#python-api) |
 | `cite()` | Get citation in chosen format | [Cite — Python API](Cite#python-api) |
 
-For CLI usage, see [CLI overview](CLI) or the "Command-line interface" section on each command page.
 
 
-# Command-line interface overview
+# CLI overview
 
 The CLI is available as `unreflectanything`, `unreflect`, or `ura`. Each command is documented on its own page with usage, options, and examples. The table below links to the **CLI section** of each command; the same pages also document the corresponding API.
 
@@ -92,4 +91,3 @@ unreflect --help
 | `unreflect dataset verify PATH` | Check dataset structure | [Verify dataset — CLI](Verify-dataset#command-line-interface) |
 | `unreflect cite` | Print citation | [Cite — CLI](Cite#command-line-interface) |
 
-For API usage, see [API overview](API) or the "Python API" section on each command page.

@@ -1,4 +1,4 @@
-**[UnReflectAnything Wiki](Home)**
+**[Homw](UnReflectAnything-Wiki)**
 
 **Commands**
 * [Inference](Inference)
