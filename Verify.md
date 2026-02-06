@@ -1,4 +1,4 @@
-# Verify
+# `unreflectanything train`
 
 The `verify` callable checks either **dataset structure** or **weights integrity**. Specify which to run with the API argument `what` or the CLI flags `--dataset` / `--weights`.
 
