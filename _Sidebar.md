@@ -1,12 +1,13 @@
-**[Homw](UnReflectAnything-Wiki)**
+**[Home](Home)**
+**[Installation](Installation)**
 
-**Commands**
-* [Inference](Inference)
-* [Train](Train)
-* [Test](Test)
-* [Download](Download)
-* [Evaluate](Evaluate)
-* [Verify dataset](Verify-dataset)
-* [Cite](Cite)
----
+**API and CLI Endpoints**
+* [`inference`](Inference)
+* [`train`](Training)
+* [`test`](Test)
+* [`evaluate`](Evaluate)
+* [`download`](Download)
+* [`verify`](Verify)
+* [`cite`](Cite)
+
 [Examples](Examples)

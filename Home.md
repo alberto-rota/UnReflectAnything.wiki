@@ -11,7 +11,7 @@ UnReflectAnything is a deep learning method for removing specular reflections fr
 | Test a trained model | [`test()`](Test#python-api) | [`unreflect test`](Test#command-line-interface) |
 | Download weights, images, notebooks | [`download()`](Download#python-api) | [`unreflect download`](Download#command-line-interface) |
 | Compute evaluation metrics | [`evaluate()`](Evaluate#python-api) | [`unreflect evaluate`](Evaluate#command-line-interface) |
-| Verify dataset structure | [`verify_dataset()`](Verify-dataset#python-api) | [`unreflect dataset verify`](Verify-dataset#command-line-interface) |
+| Verify dataset or weights | [`verify()`](Verify#python-api) | [`unreflect verify`](Verify#command-line-interface) |
 | Get citation text | [`cite()`](Cite#python-api) | [`unreflect cite`](Cite#command-line-interface) |
 
 Each command page below describes both the API and the CLI for that feature, with cross-references between the two.
@@ -58,7 +58,7 @@ unreflect --help
 All API functions live in the `unreflectanything` package. Each command is documented on its own page with signature, parameters, return value, and examples. The table below links to the **API section** of each command; the same pages also document the corresponding CLI.
 
 ```python
-from unreflectanything import inference, train, test, download, evaluate, verify_dataset, cite
+from unreflectanything import inference, train, test, download, evaluate, verify, cite
 ```
 
 | Function | Description | Full reference |
@@ -68,7 +68,7 @@ from unreflectanything import inference, train, test, download, evaluate, verify
 | `test()` | Run test pipeline on a trained model | [Test — Python API](Test#python-api) |
 | `download()` | Download weights, images, or notebooks | [Download — Python API](Download#python-api) |
 | `evaluate()` | Compute metrics between output and reference | [Evaluate — Python API](Evaluate#python-api) |
-| `verify_dataset()` | Check dataset structure | [Verify dataset — Python API](Verify-dataset#python-api) |
+| `verify()` | Verify dataset structure or weights integrity | [Verify — Python API](Verify#python-api) |
 | `cite()` | Get citation in chosen format | [Cite — Python API](Cite#python-api) |
 
 
@@ -88,6 +88,6 @@ unreflect --help
 | `unreflect test` | Run test pipeline | [Test — CLI](Test#command-line-interface) |
 | `unreflect download` | Download weights, images, or notebooks | [Download — CLI](Download#command-line-interface) |
 | `unreflect evaluate OUTPUT REFERENCE` | Compute metrics | [Evaluate — CLI](Evaluate#command-line-interface) |
-| `unreflect dataset verify PATH` | Check dataset structure | [Verify dataset — CLI](Verify-dataset#command-line-interface) |
+| `unreflect verify --dataset/--weights` | Verify dataset or weights | [Verify — CLI](Verify#command-line-interface) |
 | `unreflect cite` | Print citation | [Cite — CLI](Cite#command-line-interface) |
 
