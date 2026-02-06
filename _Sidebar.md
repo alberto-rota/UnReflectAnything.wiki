@@ -1,4 +1,5 @@
 **[Home](Home)**
+
 **[Installation](Installation)**
 
 **API and CLI Endpoints**
