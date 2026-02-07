@@ -80,3 +80,88 @@ unreflect inference input.png -o output.png
 unreflect inference ./images/ -o ./outputs/ -b 8
 unreflect inference input.png -o output.png -w /path/to/weights.pt -d cpu -v
 ```
+
+---
+
+## Model API
+
+For repeated inference on batched tensors without reloading the model each time, use the **model factory** and **UnReflectModel** wrapper. This gives you a single `torch.nn.Module` that you load once and call with `[B, 3, H, W]` RGB tensors.
+
+### `model()`
+
+```python
+def model(
+    pretrained: bool = False,
+    weights_path: Optional[Union[str, Path]] = None,
+    device: str = "cuda",
+    config: Optional[Union[str, Path, dict]] = None,
+    inpaint_mask_dilation: int = 11,
+) -> model class or UnReflectModel
+```
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `pretrained` | `bool` | `False` | If `False`, return the model class; if `True`, return a loaded `UnReflectModel` instance |
+| `weights_path` | `str`, `Path`, or `None` | `None` | Path to checkpoint (default: cache dir); only used when `pretrained=True` |
+| `device` | `str` | `"cuda"` | Device to load the model on when `pretrained=True` |
+| `config` | `str`, `Path`, `dict`, or `None` | `None` | Config source for architecture when loading checkpoint |
+| `inpaint_mask_dilation` | `int` | `11` | Dilation for the inpainting mask; only used when `pretrained=True` |
+
+**Returns:** If `pretrained=False`, the model class (`UnReflect_Model_TokenInpainter`). If `pretrained=True`, an `UnReflectModel` instance (see below).
+
+**Example:**
+
+```python
+import unreflectanything as ura
+
+# Get the class (e.g. for training or custom config)
+ModelClass = ura.model()
+
+# Get a pretrained instance (run 'ura download --weights' first)
+uramodel = ura.model(pretrained=True)
+images = torch.rand(2, 3, 448, 448, device="cuda")  # [B, 3, H, W]
+diffuse = uramodel(images)  # [B, 3, H, W]
+```
+
+### `UnReflectModel`
+
+`UnReflectModel` is a `torch.nn.Module` wrapper returned by `ura.model(pretrained=True)`. You do not construct it directly with `pretrained=False`; use `ura.model()` to get the raw class instead.
+
+**Attributes:**
+
+| Attribute | Description |
+|-----------|-------------|
+| `image_size` | Expected spatial size (side) for the encoder (e.g. 448) |
+| `device` | Device the model lives on |
+
+**`forward()` / call signature:**
+
+```python
+def forward(
+    self,
+    images: Tensor,                    # [B, 3, H, W], values in [0, 1]
+    inpaint_mask_dilation: Optional[int] = None,
+    inpaint_mask_override: Optional[Tensor] = None,  # [B, 1, H, W] optional mask
+    return_dict: bool = False,
+) -> Union[Tensor, Dict[str, Tensor]]
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `images` | Batched RGB tensor `[B, 3, H, W]` in [0, 1]; moved to model device automatically |
+| `inpaint_mask_dilation` | Override dilation for this call (default: value from constructor) |
+| `inpaint_mask_override` | Optional mask to force inpainting regions (1 = inpaint); if `None`, model uses its highlight head |
+| `return_dict` | If `True`, return full output dict (`diffuse`, `highlight`, `patch_mask`, etc.); if `False`, return only the diffuse tensor |
+
+**Returns:** If `return_dict=False`, a tensor of shape `[B, 3, H, W]`. If `return_dict=True`, a dict with at least `diffuse`, `highlight`, and other keys.
+
+**Example:**
+
+```python
+uramodel = ura.model(pretrained=True)
+uramodel.eval()
+diffuse = uramodel(images)
+# Full outputs
+outputs = uramodel(images, return_dict=True)
+highlight_mask = outputs["highlight"]
+```

@@ -42,6 +42,30 @@ results = inference(images)  # [16, 3, 448, 448]
 
 ---
 
+## Python: model factory and UnReflectModel
+
+Load a pretrained model once and call it repeatedly on batched RGB tensors. Use `ura.model(pretrained=True)` to get an `UnReflectModel` instance (a `torch.nn.Module`); then call it with `[B, 3, H, W]` tensors. This avoids reloading weights on every batch.
+
+```python
+import torch
+import unreflectanything as ura
+
+# One-time load (requires 'ura download --weights')
+uramodel = ura.model(pretrained=True)
+uramodel.eval()
+
+# Batched inference
+images = torch.rand(4, 3, 448, 448, device=uramodel.device)  # [B, 3, H, W]
+diffuse = uramodel(images)  # [B, 3, H, W]
+
+# Optional: full output dict (highlight mask, etc.)
+outputs = uramodel(images, return_dict=True)
+```
+
+To get only the model class (e.g. for training or custom config), use `ura.model()` with no arguments.
+
+---
+
 ## Shell: pipeline
 
 Equivalent workflow from the command line:

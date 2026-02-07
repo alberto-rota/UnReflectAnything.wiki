@@ -7,6 +7,7 @@ UnReflectAnything is a deep learning method for removing specular reflections fr
 | Capability | API | CLI |
 |------------|-----|-----|
 | Inference UnReflectAnything | [`inference()`](Inference#python-api) | [`unreflect inference`](Inference#command-line-interface) |
+| Model factory (class or pretrained instance) | [`model()`](Inference#model-api), [`UnReflectModel`](Inference#model-api) | — |
 | Download weights, images, notebooks | [`download()`](Download#python-api) | [`unreflect download`](Download#command-line-interface) |
 | Verify dataset or weights | [`verify()`](Verify#python-api) | [`unreflect verify`](Verify#command-line-interface) |
 | Get citation text | [`cite()`](Cite#python-api) | [`unreflect cite`](Cite#command-line-interface) |
@@ -59,12 +60,14 @@ unreflect --help
 All API functions live in the `unreflectanything` package. Each command is documented on its own page with signature, parameters, return value, and examples. The table below links to the **API section** of each command; the same pages also document the corresponding CLI.
 
 ```python
-from unreflectanything import inference, train, test, download, evaluate, verify, cite
+from unreflectanything import inference, model, UnReflectModel, train, test, download, evaluate, verify, cite
 ```
 
 | Function | Description | Full reference |
 |----------|-------------|-----------------|
 | `inference()` | Run model on images; file or tensor in, file or tensor out | [Inference — Python API](Inference#python-api) |
+| `model()` | Return model class or pretrained `UnReflectModel` instance | [Inference — Model API](Inference#model-api) |
+| `UnReflectModel` | Wrapper module for tensor-in, tensor-out inference | [Inference — Model API](Inference#model-api) |
 | `train()` | Run training pipeline | [Train — Python API](Train#python-api) |
 | `test()` | Run test pipeline on a trained model | [Test — Python API](Test#python-api) |
 | `download()` | Download weights, images, or notebooks | [Download — Python API](Download#python-api) |
