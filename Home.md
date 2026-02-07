@@ -6,46 +6,47 @@ UnReflectAnything is a deep learning method for removing specular reflections fr
 
 | Capability | API | CLI |
 |------------|-----|-----|
-| Run model on images | [`inference()`](Inference#python-api) | [`unreflect inference`](Inference#command-line-interface) |
-| Train the model | [`train()`](Train#python-api) | [`unreflect train`](Train#command-line-interface) |
-| Test a trained model | [`test()`](Test#python-api) | [`unreflect test`](Test#command-line-interface) |
+| Inference UnReflectAnything | [`inference()`](Inference#python-api) | [`unreflect inference`](Inference#command-line-interface) |
 | Download weights, images, notebooks | [`download()`](Download#python-api) | [`unreflect download`](Download#command-line-interface) |
-| Compute evaluation metrics | [`evaluate()`](Evaluate#python-api) | [`unreflect evaluate`](Evaluate#command-line-interface) |
 | Verify dataset or weights | [`verify()`](Verify#python-api) | [`unreflect verify`](Verify#command-line-interface) |
 | Get citation text | [`cite()`](Cite#python-api) | [`unreflect cite`](Cite#command-line-interface) |
+|
+| [**WIP**] *Train the model* | [`train()`](Train#python-api) | [`unreflect train`](Train#command-line-interface) |
+| [**WIP**] *Test a trained model* | [`test()`](Test#python-api) | [`unreflect test`](Test#command-line-interface) |
+| [**WIP**] *Compute evaluation metrics* | [`evaluate()`](Evaluate#python-api) | [`unreflect evaluate`](Evaluate#command-line-interface) |
 
 Each command page below describes both the API and the CLI for that feature, with cross-references between the two.
 
 ---
 
 ## Getting started
+Install the package from PyPI. The most recent release is ![PyPI - Version](https://img.shields.io/pypi/v/unreflectanything?color=3776ab&label=version)
 
-1. [Installation](Installation) — install the package and optional dependencies.
-2. Choose a command from the sidebar (e.g. [Inference](Inference)) to see parameters, options, and examples for both API and CLI.
-3. [Examples](Examples) — end-to-end workflows in Python and shell.
+```bash
+pip install unreflectanything
+```
+Minimum requirement is **Python 3.11**, but we encourage installing in an encironment with Python>=3.12. 
+For GPU support, ensure that PyTorch is installed with the appropriate CUDA version for your system (see [PyTorch Get Started](https://pytorch.org/get-started/locally/)).
 
----
+`pip install unreflectanything` will enable a command line interface and an API with the tools and models for inferencing, training and evaluating the model, but it will not download the pretrained model weights. Download them  with the command:
+```bash
+unreflectanything download --weights
+```
+Weights are stored by default in `~/.cache/unreflectanything/weights` (or `$XDG_CACHE_HOME/unreflectanything/weights` if set ; `%LOCALAPPDATA%\unreflectanything\weights` for Windows). Use `--output-dir` to choose another location. 
+
+Both the weights and images are stored on the [HuggingFace Model Repo](https://huggingface.co/spaces/AlbeRota/UnReflectAnything).
+
+To make sure that weights have been downloaded correctly and that the UnReflectAnything model can load a state dict with no key misalignment error, run:
+```bash
+unreflectanything verify --weights
+```
 
 ## Entry points
 
 - **CLI:** Use `unreflectanything`, `unreflect`, or `ura` (they are equivalent). Example: `unreflect inference input.png -o output.png  `
 - **API:** Import from the `unreflectanything` package. Example: `from unreflectanything import inference; inference("input.png", output="output.png")`
 
-# Installation
 
-Install the package from PyPI:
-
-```bash
-pip install unreflectanything
-```
-
-For GPU support, install PyTorch with the appropriate CUDA version for your system (see [PyTorch Get Started](https://pytorch.org/get-started/locally/)).
-
-To use the [download](Download) command (weights, sample images, notebooks) from the Hugging Face Hub, install the optional dependency:
-
-```bash
-pip install unreflectanything[weights]
-```
 
 After installation, the CLI is available as `unreflect`, `unreflectanything`, or `ura`. Check that it works:
 

@@ -10,5 +10,7 @@
 * [`download`](Download)
 * [`verify`](Verify)
 * [`cite`](Cite)
+---
 
 [Examples](Examples)
+    
