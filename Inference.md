@@ -16,9 +16,11 @@ def inference(
     config: Optional[Union[str, Path, dict]] = None,
     device: str = "cuda",
     batch_size: int = 4,
-    brightness_threshold: float = 0.8,
+    threshold: float = 0.3,
+    dilation: int = 40,
     resize_output: bool = True,
     verbose: bool = False,
+    model: Optional[Any] = None,
 ) -> Optional[Tensor]
 ```
 
@@ -26,13 +28,15 @@ def inference(
 |-----------|------|---------|-------------|
 | `input` | `str`, `Path`, or `Tensor` | required | Image file, directory, or tensor `[B, 3, H, W]` in [0, 1] |
 | `output` | `str`, `Path`, or `None` | `None` | If set, results are saved here; if `None`, returns a tensor |
-| `weights_path` | `str`, `Path`, or `None` | `None` | Model weights path (default: cache dir) |
-| `config` | `str`, `Path`, `dict`, or `None` | `None` | Config file path or dict for overrides |
-| `device` | `str` | `"cuda"` | `"cuda"` or `"cpu"` |
-| `batch_size` | `int` | `4` | Images per forward pass |
-| `brightness_threshold` | `float` | `0.8` | Highlight detection threshold (0.0–1.0) |
+| `weights_path` | `str`, `Path`, or `None` | `None` | Model weights path (default: cache dir). Ignored if `model` is provided. |
+| `config` | `str`, `Path`, `dict`, or `None` | `None` | Config file path or dict for overrides. Ignored if `model` is provided. |
+| `device` | `str` | `"cuda"` | `"cuda"` or `"cpu"`. Ignored if `model` is provided. |
+| `batch_size` | `int` | `4` | Images per forward pass (for directory/file inputs) |
+| `threshold` | `float` | `0.3` | Highlight detection threshold (0.0–1.0) |
+| `dilation` | `int` | `40` | Highlight mask dilation in pixels |
 | `resize_output` | `bool` | `True` | Resize output to original input size |
 | `verbose` | `bool` | `False` | Print progress |
+| `model` | `UnReflectModel` or `None` | `None` | Pre-loaded model instance. If provided, skips model loading. |
 
 **Returns:** If `output` is `None`, a tensor of shape `[B, 3, H, W]`; otherwise `None` (results written to disk).
 
@@ -43,7 +47,7 @@ from unreflectanything import inference
 import torch
 
 inference("input.png", output="output.png")
-inference("input_dir/", output="output_dir/", batch_size=8)
+inference("input_dir/", output="output_dir/", batch_size=8, threshold=0.5)
 img = torch.rand(1, 3, 448, 448)
 result = inference(img)  # returns tensor
 ```
@@ -69,7 +73,8 @@ unreflect inference [OPTIONS] INPUT
 | `--config` | `-c` | — | Inference config YAML |
 | `--device` | `-d` | `cuda` | `cuda` or `cpu` |
 | `--batch-size` | `-b` | `4` | Batch size |
-| `--brightness-threshold` | — | `0.8` | Highlight detection threshold |
+| `--threshold` | — | `0.3` | Highlight detection threshold |
+| `--dilation` | — | `40` | Highlight mask dilation |
 | `--no-resize` | — | — | Do not resize output to original size |
 | `--verbose` | `-v` | — | Verbose output |
 
@@ -91,31 +96,34 @@ For repeated inference on batched tensors without reloading the model each time,
 
 ```python
 def model(
-    pretrained: bool = False,
+    pretrained: bool = True,
     weights_path: Optional[Union[str, Path]] = None,
     device: str = "cuda",
-    config: Optional[Union[str, Path, dict]] = None,
-    inpaint_mask_dilation: int = 11,
-) -> model class or UnReflectModel
+    config_path: Optional[Union[str, Path]] = None,
+    verbose: bool = False,
+    config: Optional[Union[dict, Any]] = None,
+    weights: Optional[Union[str, Path, dict, Any]] = None,
+    strict: bool = True,
+) -> UnReflectModel
 ```
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `pretrained` | `bool` | `False` | If `False`, return the model class; if `True`, return a loaded `UnReflectModel` instance |
-| `weights_path` | `str`, `Path`, or `None` | `None` | Path to checkpoint (default: cache dir); only used when `pretrained=True` |
-| `device` | `str` | `"cuda"` | Device to load the model on when `pretrained=True` |
-| `config` | `str`, `Path`, `dict`, or `None` | `None` | Config source for architecture when loading checkpoint |
-| `inpaint_mask_dilation` | `int` | `11` | Dilation for the inpainting mask; only used when `pretrained=True` |
+| `pretrained` | `bool` | `True` | If `True`, load checkpoint weights. If `False`, build architecture only. |
+| `weights_path` | `str`, `Path`, or `None` | `None` | Path to checkpoint (default: cache dir). |
+| `device` | `str` | `"cuda"` | Device to load the model on. |
+| `config_path` | `str`, `Path`, or `None` | `None` | Path to YAML config. |
+| `verbose` | `bool` | `False` | Print progress messages. |
+| `config` | `dict` or `None` | `None` | In-memory config object (overrides `config_path`). |
+| `weights` | `dict` or `None` | `None` | In-memory state dict (overrides `weights_path`). |
+| `strict` | `bool` | `True` | Strict state dict loading. |
 
-**Returns:** If `pretrained=False`, the model class (`UnReflect_Model_TokenInpainter`). If `pretrained=True`, an `UnReflectModel` instance (see below).
+**Returns:** An `UnReflectModel` instance.
 
 **Example:**
 
 ```python
 import unreflectanything as ura
-
-# Get the class (e.g. for training or custom config)
-ModelClass = ura.model()
 
 # Get a pretrained instance (run 'ura download --weights' first)
 uramodel = ura.model(pretrained=True)
@@ -125,7 +133,7 @@ diffuse = uramodel(images)  # [B, 3, H, W]
 
 ### `UnReflectModel`
 
-`UnReflectModel` is a `torch.nn.Module` wrapper returned by `ura.model(pretrained=True)`. You do not construct it directly with `pretrained=False`; use `ura.model()` to get the raw class instead.
+`UnReflectModel` is a `torch.nn.Module` wrapper returned by `ura.model()`.
 
 **Attributes:**
 
@@ -140,7 +148,8 @@ diffuse = uramodel(images)  # [B, 3, H, W]
 def forward(
     self,
     images: Tensor,                    # [B, 3, H, W], values in [0, 1]
-    inpaint_mask_dilation: Optional[int] = None,
+    threshold: float = 0.3,
+    dilation: int = 40,
     inpaint_mask_override: Optional[Tensor] = None,  # [B, 1, H, W] optional mask
     return_dict: bool = False,
 ) -> Union[Tensor, Dict[str, Tensor]]
@@ -149,18 +158,19 @@ def forward(
 | Parameter | Description |
 |-----------|-------------|
 | `images` | Batched RGB tensor `[B, 3, H, W]` in [0, 1]; moved to model device automatically |
-| `inpaint_mask_dilation` | Override dilation for this call (default: value from constructor) |
+| `threshold` | Highlight detection threshold (default: 0.3) |
+| `dilation` | Highlight mask dilation in pixels (default: 40) |
 | `inpaint_mask_override` | Optional mask to force inpainting regions (1 = inpaint); if `None`, model uses its highlight head |
-| `return_dict` | If `True`, return full output dict (`diffuse`, `highlight`, `patch_mask`, etc.); if `False`, return only the diffuse tensor |
+| `return_dict` | If `True`, return full output dict (`diffuse`, `highlight`, etc.); if `False`, return only the diffuse tensor |
 
-**Returns:** If `return_dict=False`, a tensor of shape `[B, 3, H, W]`. If `return_dict=True`, a dict with at least `diffuse`, `highlight`, and other keys.
+**Returns:** If `return_dict=False`, a tensor of shape `[B, 3, H, W]`. If `return_dict=True`, a dict with at least `diffuse`, `highlight` keys.
 
 **Example:**
 
 ```python
 uramodel = ura.model(pretrained=True)
 uramodel.eval()
-diffuse = uramodel(images)
+diffuse = uramodel(images, threshold=0.4, dilation=20)
 # Full outputs
 outputs = uramodel(images, return_dict=True)
 highlight_mask = outputs["highlight"]

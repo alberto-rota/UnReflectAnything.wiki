@@ -4,13 +4,15 @@
 
 **API and CLI Endpoints**
 * [`inference`](Inference)
-* [`train`](Training)
-* [`test`](Test)
-* [`evaluate`](Evaluate)
+  * [`model()`](Inference#model)
+  * [`forward()`](Inference#unreflectmodel)
 * [`download`](Download)
 * [`verify`](Verify)
 * [`cite`](Cite)
+* [`train`](Training) [WIP]
+* [`test`](Test) [WIP]
+* [`evaluate`](Evaluate) [WIP]
+
 ---
 
 [Examples](Examples)
-    
