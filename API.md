@@ -40,7 +40,7 @@ Run inference on an image file, directory, or tensor. Saves to disk if `output` 
 
 - **input**: Path to image/directory or tensor `[B, 3, H, W]`
 - **output**: Optional output file/directory. If `None`, returns tensor.
-- **weights_path**, **config**, **device**, **batch_size**, **brightness_threshold**, **resize_output**, **verbose**
+- **weights_path**, **config**, **device**, **batch_size**, **threshold**, **dilation**, **resize_output**, **verbose**
 
 ---
 
@@ -92,9 +92,12 @@ Convenience wrapper for `verify(what="dataset", path=path, ...)`.
 
 Return the project citation. `format`: `"bibtex"`, `"apa"`, `"mla"`, `"ieee"`, or `"plain"`.
 
-### `get_cache_dir(subdir="")`
+### `cache(asset_name=None)`, `cache_clear(asset_name=None)`
 
-Return the cache directory for downloaded assets. `subdir`: `"weights"`, `"images"`, `"notebooks"`, `"configs"`, or `""` for the base cache dir.
+- **cache(asset_name=None)**: Return the cache directory. `None` = base dir; use `"weights"`, `"images"`, `"notebooks"`, or `"configs"` for a subdir. See [Cache](Cache#python-api).
+- **cache_clear(asset_name=None)**: Delete the cache (or only the given subdir). `None` = entire cache.
+
+**Legacy:** `get_cache_dir(subdir="")` and `cache_dir(subdir)` are still supported; prefer `cache()`.
 
 ### `ImageDirDataset`, `DEFAULT_IMAGE_EXTENSIONS`
 

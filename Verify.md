@@ -1,4 +1,4 @@
-# `unreflectanything train`
+# `unreflectanything verify`
 
 The `verify` callable checks either **dataset structure** or **weights integrity**. Specify which to run with the API argument `what` or the CLI flags `--dataset` / `--weights`.
 
@@ -53,7 +53,7 @@ verify("weights")
 
 # Verify weights at a custom path
 verify("weights", weights_path="/path/to/weights.pt")
-verify("weights", weights_path="/path/to/weights.pt", model_config_path="config_train.yaml")
+verify("weights", weights_path="/path/to/weights.pt", model_config_path="config/train.yaml")
 ```
 
 **Backward compatibility:** `verify_dataset(path, dataset_type=..., config=...)` is equivalent to `verify(what="dataset", path=path, ...)` and remains available.
@@ -93,7 +93,7 @@ unreflect verify --dataset --path /data/ds -c config.yaml
 # Weights verification
 unreflect verify --weights
 unreflect verify --weights -w /path/to/weights.pt
-unreflect verify --weights --model-config config_train.yaml
+unreflect verify --weights --model-config config/train.yaml
 
 # In scripts
 if unreflect verify --dataset --path /data/dataset; then echo "Dataset valid"; fi

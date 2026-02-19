@@ -7,10 +7,12 @@ UnReflectAnything is a deep learning method for removing specular reflections fr
 | Capability | API | CLI |
 |------------|-----|-----|
 | Inference UnReflectAnything | [`inference()`](Inference#python-api) | [`unreflect inference`](Inference#command-line-interface) |
-| Model factory (class or pretrained instance) | [`model()`](Inference#model-api), [`UnReflectModel`](Inference#model-api) | — |
+| Model factory (class or pretrained instance) | [`model()`](Inference#model-api), [`[UnReflectModel]`](Inference#model-api) | — |
 | Download weights, images, notebooks | [`download()`](Download#python-api) | [`unreflect download`](Download#command-line-interface) |
+| Cache directory / clear cache | [`cache()`](Cache#python-api), [`cache_clear()`](Cache#python-api) | [`unreflect cache`](Cache#command-line-interface) |
 | Verify dataset or weights | [`verify()`](Verify#python-api) | [`unreflect verify`](Verify#command-line-interface) |
 | Get citation text | [`cite()`](Cite#python-api) | [`unreflect cite`](Cite#command-line-interface) |
+| Shell completion | — | [`unreflect completion`](Completion) |
 | [**WIP**] *Train the model* | [`train()`](Training) | [`unreflect train`](Training) |
 | [**WIP**] *Test a trained model* | [`test()`](Test) | [`unreflect test`](Test) |
 | [**WIP**] *Compute evaluation metrics* | [`evaluate()`](Evaluate) | [`unreflect evaluate`](Evaluate) |
@@ -56,6 +58,7 @@ After installation, the CLI is available as `unreflect`, `unreflectanything`, or
 
 ```bash
 unreflect --help
+unreflect --version   # or unreflect -v — show installed package version
 ```
 
 # Python API overview
@@ -63,15 +66,16 @@ unreflect --help
 All API functions live in the `unreflectanything` package. Each command is documented on its own page with signature, parameters, return value, and examples. The table below links to the **API section** of each command; the same pages also document the corresponding CLI.
 
 ```python
-from unreflectanything import inference, model, UnReflectModel, train, test, download, evaluate, verify, cite
+from unreflectanything import inference, model, train, test, download, cache, cache_clear, evaluate, verify, cite
 ```
 
 | Function | Description | Full reference |
 |----------|-------------|-----------------|
 | `inference()` | Run model on images; file or tensor in, file or tensor out | [Inference — Python API](Inference#python-api) |
 | `model()` | Return model class or pretrained `UnReflectModel` instance | [Inference — Model API](Inference#model-api) |
-| `UnReflectModel` | Wrapper module for tensor-in, tensor-out inference | [Inference — Model API](Inference#model-api) |
 | `download()` | Download weights, images, or notebooks | [Download — Python API](Download#python-api) |
+| `cache()` | Return cache directory (base or asset subdir) | [Cache — Python API](Cache#python-api) |
+| `cache_clear()` | Delete cached assets (all or a subdir) | [Cache — Python API](Cache#python-api) |
 | `verify()` | Verify dataset structure or weights integrity | [Verify — Python API](Verify#python-api) |
 | `cite()` | Get citation in chosen format | [Cite — Python API](Cite#python-api) |
 | `train()` | Run training pipeline (WIP) | [Training](Training) |
@@ -91,8 +95,10 @@ unreflect --help
 |---------|-------------|-----------------|
 | `unreflect inference INPUT` | Run model on image(s) | [Inference — CLI](Inference#command-line-interface) |
 | `unreflect download` | Download weights, images, or notebooks | [Download — CLI](Download#command-line-interface) |
+| `unreflect cache --dir / --clear` | Print cache path or clear cached assets | [Cache — CLI](Cache#command-line-interface) |
 | `unreflect verify --dataset/--weights` | Verify dataset or weights | [Verify — CLI](Verify#command-line-interface) |
 | `unreflect cite` | Print citation | [Cite — CLI](Cite#command-line-interface) |
+| `unreflect completion` | Print or install shell completion (bash/zsh) | [Completion](Completion) |
 | `unreflect train` | Run training pipeline (WIP) | [Training](Training) |
 | `unreflect test` | Run test pipeline (WIP) | [Test](Test) |
 | `unreflect evaluate OUTPUT REFERENCE` | Compute metrics (WIP) | [Evaluate](Evaluate) |

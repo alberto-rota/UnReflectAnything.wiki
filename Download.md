@@ -34,10 +34,10 @@ If neither `what` nor `asset` is given, defaults to `"weights"`.
 **Cache directory:** To get the base cache directory (e.g. `~/.cache/unreflectanything`) or a specific subdir in code, use:
 
 ```python
-from unreflectanything import get_cache_dir, get_weights_cache_dir
+from unreflectanything import cache
 
-base = get_cache_dir()           # e.g. ~/.cache/unreflectanything
-weights_dir = get_weights_cache_dir()  # base / "weights"
+base = cache()              # e.g. ~/.cache/unreflectanything
+weights_dir = cache("weights")   # base / "weights"
 # Assets are under base/weights, base/images, base/notebooks, base/configs
 ```
 
@@ -78,7 +78,7 @@ unreflect download [OPTIONS]
 
 Specify at least one of `--weights`, `--images`, `--notebooks`, `--configs`, or `--all`. If none is given, the CLI typically defaults to weights.
 
-**Cache directory:** To print the cache path from the shell, use `unreflect cache-dir` (optionally with `--weights`, `--images`, `--notebooks`, or `--configs` to print that subdir).
+**Cache directory:** To print the cache path from the shell, use `unreflect cache --dir` (optionally with `--weights`, `--images`, `--notebooks`, or `--configs` to print that subdir). To clear cached assets, use `unreflect cache --clear` (optionally with the same subdir flags).
 
 **Example (CLI):**
 
@@ -91,6 +91,10 @@ unreflect download --all
 unreflect download --weights -o ./my_weights/ -f
 
 # Print cache directory (base or a subdir)
-unreflect cache-dir
-unreflect cache-dir --weights
+unreflect cache --dir
+unreflect cache --dir --weights
+
+# Clear cache (entire or a subdir)
+unreflect cache --clear
+unreflect cache --clear --weights
 ```
